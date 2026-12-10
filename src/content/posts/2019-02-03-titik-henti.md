@@ -4,7 +4,7 @@ slug: "titik-henti"
 category: "Renungan"
 excerpt: "Pada dasarnya setiap manusia sedang berjalan pada relnya masing-masing menuju satu titik yang telah Allah sediakan bagi masing-masing dari mereka. Titik di mana manusia akan berhenti melangkah, diam…"
 original_url: "https://myfathony.wordpress.com/2019/02/03/titik-henti/"
-date: 2019-02-03
+date: 2019-02-03T14:11:08Z
 ---
 
 <p><img src="/images/posts/ends-compressed-1.jpg" alt="Ends-Compressed" width="862" height="557" loading="lazy"></p>

@@ -5,7 +5,7 @@ category: "Opini"
 excerpt: "Dalam tulisan yang lalu telah dijelaskan mengenai format ideal model dakwah kantor secara global, yang pada intinya bahwa model dakwah yang ideal untuk masyarakat perkantoran harus memenuhi dua…"
 original_url: "https://myfathony.wordpress.com/2019/02/04/membentuk-karakter-utama-muslim-perkantoran/"
 cover: "/images/posts/leadership-training.jpg"
-date: 2019-02-04
+date: 2019-02-04T09:51:59Z
 ---
 
 <p>Dalam tulisan yang lalu telah dijelaskan mengenai format ideal model dakwah kantor secara global, yang pada intinya bahwa model dakwah yang ideal untuk masyarakat perkantoran harus memenuhi dua hal, pertama dakwah kantor harus bersinergi dengan kepentingan korporasi dan yang kedua, dakwah kantor harus menghasilkan profile ideal individu muslim perkantoran yang akan menghasilkan produktifitas baik bagi korporasi maupun bagi dakwah secara keseluruhan. Individu muslim dengan profile ideal tersebut kita namakan dengan Account Dakwah Perusahaan (ADP)</p>

@@ -5,7 +5,7 @@ category: "Opini"
 excerpt: "Kegiatan dakwah kantor harus dilaksanakan secara terintegrasi mulai dengan menciptakan awareness terhadap Islam . Dalam tulisan yang lalu telah diuraikan mengenai 7 profil ideal individu kantor. Maka saatnya…"
 original_url: "https://myfathony.wordpress.com/2019/02/04/bagaimana-mewujudkan-profil-ideal-para-pelaku-dakwah-kantor/"
 cover: "/images/posts/pembentukan-karakter.jpg"
-date: 2019-02-04
+date: 2019-02-04T11:00:57Z
 ---
 
 <p><em>Kegiatan dakwah kantor harus dilaksanakan secara terintegrasi mulai dengan menciptakan awareness terhadap Islam</em><em>.</em></p>

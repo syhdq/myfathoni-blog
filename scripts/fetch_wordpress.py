@@ -130,7 +130,7 @@ def main():
             meta["cover"] = download(p["jetpack_featured_media_url"])
         fm = "\n".join(f"{k}: {json.dumps(v, ensure_ascii=False)}" for k, v in meta.items())
         out = POSTS_DIR / f"{date}-{p['slug']}.md"
-        out.write_text(f"---\n{fm}\ndate: {date}\n---\n\n{body}", encoding="utf-8")
+        out.write_text(f"---\n{fm}\ndate: {p['date']}Z\n---\n\n{body}", encoding="utf-8")
         print("ok", out.name)
 
     # Cek mandiri: jumlah cocok, tidak ada hotlink, semua gambar ada.

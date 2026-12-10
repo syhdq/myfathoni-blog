@@ -5,7 +5,7 @@ category: "Opini"
 excerpt: "Setelah fokus pada dakwah keluarga khususnya pada masalah suami-istri, staging berikutnya dari dakwah kantor adalah masalah pendidikan anak pada. Program dakwah yang mengangkat masalah pendidikan anak ini menjadi…"
 original_url: "https://myfathony.wordpress.com/2019/02/04/pendidikan-anak-di-era-layar/"
 cover: "/images/posts/pendidikan-karakter-anak-muslim.jpg"
-date: 2019-02-04
+date: 2019-02-04T11:18:02Z
 ---
 
 <p>Setelah fokus pada dakwah keluarga khususnya pada masalah suami-istri, <em>staging </em>berikutnya dari dakwah kantor adalah masalah pendidikan anak pada. Program dakwah yang mengangkat masalah pendidikan anak ini menjadi sangat penting mengingat persoalan anak menjadi pilar berikutnya dalam kokohnya sebuah rumah tangga. Tujuan utama berkeluarga diantaranya adalah melahirkan generasi yang lebih berkualitas di masa yang akan datang. Harapan akan lahirnya peradaban Islam yang gemilang harus dimulai dari proses pendidikan anak dalam keluarga, dan kunci dari kesuksesan dari proses pendidikan anak ini adalah pada figur orang tua yang harus memahami betul akan perannya sebagai pendidik utama bagi anak-anaknya.</p>

@@ -5,7 +5,7 @@ category: "Opini"
 excerpt: "Hari ini kapitalisme telah merasuki sendi-sendi kehidupan kita. Begitu jauhnya hal ini masuk kedalam pikiran kita dan menghunjam alam bawah sadar kita, sehingga tanpa kita sadari hal itu…"
 original_url: "https://myfathony.wordpress.com/2019/02/04/urgensi-dakwah-perkantoran/"
 cover: "/images/posts/suasana-rapat-pembukaan-rakerda-mtt-jateng-dan-diy.jpg"
-date: 2019-02-04
+date: 2019-02-04T08:30:26Z
 ---
 
 <p>Hari ini kapitalisme telah merasuki sendi-sendi kehidupan kita. Begitu jauhnya hal ini masuk kedalam pikiran kita dan menghunjam alam bawah sadar kita, sehingga tanpa kita sadari hal itu telah menjelma menjadi perilaku bahkan karakter kita sehari-hari.</p>

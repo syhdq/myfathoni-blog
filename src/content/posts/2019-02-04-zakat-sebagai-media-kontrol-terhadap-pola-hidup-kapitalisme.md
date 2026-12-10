@@ -5,7 +5,7 @@ category: "Opini"
 excerpt: "Jika doktrin kapitalisme mengajarkan kebebasan mutlak terhadap penguasaan harta oleh individu dan doktrin sosialisme & komunisme cenderung mengajarkan penguasaan harta secara mutlak oleh negara, maka doktrin Islam mengajarkan…"
 original_url: "https://myfathony.wordpress.com/2019/02/04/zakat-sebagai-media-kontrol-terhadap-pola-hidup-kapitalisme/"
 cover: "/images/posts/upz-zakat-1.jpg"
-date: 2019-02-04
+date: 2019-02-04T11:20:42Z
 ---
 
 <p>Jika doktrin kapitalisme mengajarkan kebebasan mutlak terhadap penguasaan harta oleh individu dan doktrin sosialisme &amp; komunisme cenderung mengajarkan penguasaan harta secara mutlak oleh negara, maka doktrin Islam mengajarkan keseimbangan antara keduanya. Islam mengakui kepemilikan individu namun di sisi lain juga mengharuskan individu untuk dapat diambil sebagian hartanya oleh penguasa untuk didistribusikan kepada masyarakat lainnya.</p>

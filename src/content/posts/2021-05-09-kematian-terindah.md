@@ -5,7 +5,7 @@ category: "Renungan"
 excerpt: "Apa sesungguhnya puncak dari kesuksesan hidup ini? Puncak dari segala puncak kesuksesan sangat ditentukan oleh bagaimana kondisi kita ketika mati. Mati bukanlah akhir, namun mati justru merupakan awal…"
 original_url: "https://myfathony.wordpress.com/2021/05/09/kematian-terindah/"
 cover: "/images/posts/whatsapp-image-2021-05-09-at-05.53.40.jpeg"
-date: 2021-05-09
+date: 2021-05-09T06:01:34Z
 ---
 
 <p>Apa sesungguhnya puncak dari kesuksesan hidup ini? Puncak dari segala puncak kesuksesan sangat ditentukan oleh bagaimana kondisi kita ketika mati. Mati bukanlah akhir, namun mati justru merupakan awal dari sebuah etape perjalanan panjang selanjutnya yang tiada bertepi. Nasib perjalanan panjang itu sangat tergantung pada kondisi akhir kehidupan kita saat menjelang kematian itu. Dan kematian terindah adalah saat kita mati dalam keadaan <em>husnul khatimah</em>, yaitu mati di atas ridha Allah SWT.</p>

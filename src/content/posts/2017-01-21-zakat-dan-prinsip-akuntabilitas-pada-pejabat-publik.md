@@ -4,7 +4,7 @@ slug: "zakat-dan-prinsip-akuntabilitas-pada-pejabat-publik"
 category: "Opini"
 excerpt: "إِنْ تُبْدُوا الصَّدَقَاتِ فَنِعِمَّا هِيَ ۖ وَإِنْ تُخْفُوهَا وَتُؤْتُوهَا الْفُقَرَاءَ فَهُوَ خَيْرٌ لَكُمْ ۚ وَيُكَفِّرُ عَنْكُمْ مِنْ سَيِّئَاتِكُمْ ۗ وَاللَّهُ بِمَا تَعْمَلُونَ خَبِيرٌ “ Jika kamu menampakkan sedekah-sedekahmu,…"
 original_url: "https://myfathony.wordpress.com/2017/01/21/zakat-dan-prinsip-akuntabilitas-pada-pejabat-publik/"
-date: 2017-01-21
+date: 2017-01-21T18:32:15Z
 ---
 
 <p><img src="/images/posts/zakah-1.jpg" alt="ZAKAH" width="300" height="212" loading="lazy"></p>

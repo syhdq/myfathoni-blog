@@ -4,7 +4,7 @@ slug: "prospek-dan-tantangan-masa-depan-ekonomi-islam"
 category: "Opini"
 excerpt: "KTT G20 telah digelar di Bali, tepatnya pada tanggal 15-16 November 2022 dengan tema “Recovery Together, Recovery Stronger”, di mana tema sentral ini dimaksudkan untuk bersama-sama bangkit dari…"
 original_url: "https://myfathony.wordpress.com/2022/12/29/prospek-dan-tantangan-masa-depan-ekonomi-islam/"
-date: 2022-12-29
+date: 2022-12-29T20:49:26Z
 ---
 
 <figure><img src="/images/posts/g20.jpg" alt="" width="1000" height="667" loading="lazy"></figure>

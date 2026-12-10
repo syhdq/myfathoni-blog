@@ -5,7 +5,7 @@ category: "Catatan"
 excerpt: "“ Sering kali Allah menurunkan kasih sayang Nya kepada hamba Nya hanya karena alasan yang sangat sederhana “ Hari ini adalah hari terakhir saya di Telkomsel. Hampir 20…"
 original_url: "https://myfathony.wordpress.com/2018/06/19/mytelkomsel/"
 cover: "/images/posts/mytelkomsel.png"
-date: 2018-06-19
+date: 2018-06-19T15:46:57Z
 ---
 
 <p><em>&#8220;</em><em>Sering kali Allah menurunkan kasih sayang Nya kepada hamba Nya hanya karena alasan yang sangat sederhana</em><em>&#8220;</em></p>

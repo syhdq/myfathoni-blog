@@ -5,7 +5,7 @@ category: "Opini"
 excerpt: "Muatan IFGD dirancang dengan menggabungkan aspek ruhiyyah (ruhani), fikriyyah (pemikiran/wawasan) dan penugasan . Islamic Focus Group Discussion (IFGD) adalah forum khusus bagi mereka yang ingin memahami Islam lebih…"
 original_url: "https://myfathony.wordpress.com/2019/02/04/ifgd-program-pembentukan-karakter/"
 cover: "/images/posts/ifgd.jpg"
-date: 2019-02-04
+date: 2019-02-04T11:05:24Z
 ---
 
 <p><em>Muatan IFGD dirancang dengan menggabungkan aspek ruhiyyah (ruhani), fikriyyah (pemikiran/wawasan) dan penugasan</em>.</p>

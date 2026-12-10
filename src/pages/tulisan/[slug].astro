@@ -1,13 +1,17 @@
 ---
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import { getPosts, formatDate, categoryUrl } from '../../lib/posts';
+import { getPosts, formatDate, isoDate, categoryUrl } from '../../lib/posts';
 
 export async function getStaticPaths() {
-  return (await getPosts()).map((post) => ({ params: { slug: post.id }, props: { post } }));
+  const posts = await getPosts(); // terbaru dulu
+  return posts.map((post, i) => ({
+    params: { slug: post.id },
+    props: { post, older: posts[i + 1], newer: posts[i - 1] },
+  }));
 }
 
-const { post } = Astro.props;
+const { post, older, newer } = Astro.props;
 const { title, date, category, excerpt, cover, original_url } = post.data;
 const { Content } = await render(post);
 ---
@@ -15,7 +19,7 @@ const { Content } = await render(post);
   <article>
     <header class="article-header">
       <p class="meta">
-        <a href={categoryUrl(category)}>{category}</a> · <time datetime={date.toISOString().slice(0, 10)}>{formatDate(date)}</time>
+        <a href={categoryUrl(category)}>{category}</a> · <time datetime={isoDate(date)}>{formatDate(date)}</time>
       </p>
       <h1>{title}</h1>
     </header>
@@ -23,9 +27,33 @@ const { Content } = await render(post);
     <div class="prose">
       <Content />
     </div>
+    <aside class="author" aria-label="Tentang penulis">
+      <img src="/images/fathony.jpg" alt="" width="64" height="64" />
+      <div>
+        <p class="author-name"><a href="/tentang/">M. Fathony Yasin</a></p>
+        <p class="author-note">Tulisan ini bagian dari arsip almarhum, dihimpun keluarga sebagai kenangan.</p>
+        <p class="meta"><a href="/kenangan/">Tulis kenangan untuk beliau</a></p>
+      </div>
+    </aside>
+    {(older || newer) && (
+      <nav class="post-nav" aria-label="Tulisan lain">
+        {older && (
+          <a href={`/tulisan/${older.id}/`} rel="prev">
+            <span class="meta">Tulisan sebelumnya</span>
+            <span class="post-nav-title">{older.data.title}</span>
+          </a>
+        )}
+        {newer && (
+          <a href={`/tulisan/${newer.id}/`} rel="next" class="next">
+            <span class="meta">Tulisan berikutnya</span>
+            <span class="post-nav-title">{newer.data.title}</span>
+          </a>
+        )}
+      </nav>
+    )}
     <footer class="article-footer meta">
-      <a href="/">← Semua tulisan</a>
-      <a href={original_url}>Lihat tulisan asli</a>
+      <a href="/">Semua tulisan</a>
+      <a href={original_url}>Tulisan asli di WordPress</a>
     </footer>
   </article>
 </Base>

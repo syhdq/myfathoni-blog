@@ -5,7 +5,7 @@ category: "Opini"
 excerpt: "P ribadi yang dinamis, kreatif dan invoatif adalah mereka yang memiliki sikap b ersemangat untuk melakukan perubahan menjadi lebih baik , b aik dalam lingkup pribadi ataupun dalam…"
 original_url: "https://myfathony.wordpress.com/2019/02/04/7-profil-account-dakwah-perusahaan-kapasitas-internal/"
 cover: "/images/posts/7-profil-adp.jpg"
-date: 2019-02-04
+date: 2019-02-04T10:36:45Z
 ---
 
 <p><em>P</em><em>ribadi</em><em> yang dinamis, kreatif dan invoatif adalah mereka yang memiliki sikap </em><em>b</em><em>ersemangat untuk melakukan perubahan menjadi lebih baik</em><em>, b</em><em>aik dalam lingkup pribadi ataupun </em><em>dalam lingkup </em><em>masyarakat di sekitarnya.</em></p>

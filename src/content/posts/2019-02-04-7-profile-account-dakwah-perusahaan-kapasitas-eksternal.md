@@ -5,7 +5,7 @@ category: "Opini"
 excerpt: "Setelah menguraikan secara detail tiga kapasitas internal profil Account Dakwah Perusahaan (ADP) pada tulisan yang lalu, maka saatnya saya menguraikan empat profil lainnya yang termasuk kapasitas eksternal. Keempat…"
 original_url: "https://myfathony.wordpress.com/2019/02/04/7-profile-account-dakwah-perusahaan-kapasitas-eksternal/"
 cover: "/images/posts/7-profil-adp.jpg"
-date: 2019-02-04
+date: 2019-02-04T10:51:57Z
 ---
 
 <p><em>Setelah menguraikan secara detail tiga kapasitas internal profil Account Dakwah Perusahaan (ADP) pada tulisan yang lalu, maka saatnya saya menguraikan empat profil lainnya yang termasuk kapasitas eksternal. Keempat profil tersebut adalah beramal jama’i, pelopor perubahan, pembina yang produktif, dan ketokohan sosial.</em></p>

@@ -5,7 +5,7 @@ category: "Opini"
 excerpt: "“Sudut pandang mengenai da’wah dan posisinya di tengah masyarakat harus dipahami oleh para penggerak da’wah (aktivis). Bila ingin berda’wah dengan efektif, maka dibutuhkan sikap yang memahami kondisi dan…"
 original_url: "https://myfathony.wordpress.com/2019/02/04/big-picture-dawah-kantor-sebuah-grand-strategy/"
 cover: "/images/posts/stratergi-dakwah.jpg"
-date: 2019-02-04
+date: 2019-02-04T08:57:57Z
 ---
 
 <p><em>&#8220;Sudut pandang mengenai da’wah dan posisinya di tengah masyarakat harus dipahami oleh para penggerak da’wah (aktivis). Bila ingin berda’wah dengan efektif, maka dibutuhkan sikap yang memahami kondisi dan posisi da’wah itu sendiri, khususnya da’wah di perkantoran yang saat ini marak berlangsung terutama di kota-kota besar di Indonesia&#8221;.</em></p>

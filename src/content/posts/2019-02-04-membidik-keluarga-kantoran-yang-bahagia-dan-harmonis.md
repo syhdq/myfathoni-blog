@@ -5,7 +5,7 @@ category: "Opini"
 excerpt: "Data resmi yang disampaikan oleh Departemen Agama menyebutkan bahwa angka perceraian dari tahun ke tahun terus mengalami peningkatan yang cukup signifikan. Tahun ini angka perceraian mencapai 200 ribu…"
 original_url: "https://myfathony.wordpress.com/2019/02/04/membidik-keluarga-kantoran-yang-bahagia-dan-harmonis/"
 cover: "/images/posts/keluarga-harmonis.png"
-date: 2019-02-04
+date: 2019-02-04T11:12:12Z
 ---
 
 <p>Data resmi yang disampaikan oleh Departemen Agama menyebutkan bahwa angka perceraian dari tahun ke tahun terus mengalami peningkatan yang cukup signifikan. Tahun ini angka perceraian mencapai 200 ribu orang dari dua juta perkawinan, atau sekitar 10% perkawinan mengalami kegagalan. Dari angka perceraian tersebut, sekitar tiga per empatnya terjadi di kota-kota besar, ini berarti perceraian mayoritas terjadi pada pasangan pekerja kantoran mengingat sebagian besar masyarakat perkotaan umumnya adalah para pekerja kantoran.</p>

@@ -5,7 +5,7 @@ category: "Opini"
 excerpt: "Dalam tulisan edisi yang lalu telah sedikit disinggung bahwa agar lebih efektif dalam memasarkan nilai-nilai kebaikan, dakwah harus menyesuaikan style- nya sesuai dengan karakter masyarakat dalam setiap segmennya.…"
 original_url: "https://myfathony.wordpress.com/2019/02/04/mencari-format-ideal-model-dakwah-kantor/"
 cover: "/images/posts/format-ideal-dakwah-kantor-1.jpg"
-date: 2019-02-04
+date: 2019-02-04T09:22:05Z
 ---
 
 <p>Dalam tulisan edisi yang lalu telah sedikit disinggung bahwa agar lebih efektif dalam memasarkan nilai-nilai kebaikan, dakwah harus menyesuaikan <em>style-</em>nya sesuai dengan karakter masyarakat dalam setiap segmennya. Hal ini sejalan dengan arahan Rasul SAW dalam berdakwah: <strong><em>“Khaatibun naas ‘alaa qadri ‘uquulihim”</em> </strong><em>(Berbicaralah kepada manusia sesuai dengan kadar kemampuan akal mereka)</em><strong>. </strong>Demikian pula Allah SWT juga telah memberikan isyarat yang sangat jelas dalam menentukan format model dakwah pada setiap segmen masyarakat. <strong>“Kami tidak mengutus seorang Rasul-pun melainkan dengan bahasa kaumnya, supaya dia dapat memberi penjelasan dengan terang kepada mereka …” (Ibrahiim [14]: 4).</strong></p>

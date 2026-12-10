@@ -5,7 +5,7 @@ category: "Renungan"
 excerpt: "Terkadang mengamati sifat alamiah anak kecil itu menggelitik dan membuat penasaran. Kita akan menemukan banyak hikmah yang dapat diambil untuk diterapkan dalam kehidupan kita sehari-hari. Sifat alamiah anak…"
 original_url: "https://myfathony.wordpress.com/2021/01/12/bergeraklah/"
 cover: "/images/posts/bergeraklah-horse-1.jpg"
-date: 2021-01-12
+date: 2021-01-12T20:18:30Z
 ---
 
 <figure><img src="/images/posts/whatsapp-image-2021-01-12-at-20.15.36.jpeg" alt="" width="1080" height="1218" loading="lazy"></figure>
