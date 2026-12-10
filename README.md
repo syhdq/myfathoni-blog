@@ -1,4 +1,4 @@
-# Arsip Tulisan M. Fathony Yasin
+# Arsip Tulisan M. Fathoni Yasin
 
 Situs statis (Astro) berisi 18 tulisan dari https://myfathony.wordpress.com.
 
@@ -20,7 +20,7 @@ npm run build    # hasil di dist/
 
 ## Sebelum peluncuran
 
-- [ ] Teks sambutan di `src/pages/tentang.astro` (masih placeholder, ditandai `TODO`).
+- [x] Teks sambutan di `src/pages/tentang.astro`.
 - [x] Foto: `public/images/fathony.jpg`, dari ZS Academy (akademi.zakatsukses.org).
 - [ ] Ganti `site` di `astro.config.mjs` dengan domain final (dipakai sitemap dan pratinjau WhatsApp).
 - [ ] Tanyakan keluarga: ada tulisan lain di luar blog ini?

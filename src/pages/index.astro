@@ -5,13 +5,10 @@ import { getPosts } from '../lib/posts';
 
 const posts = await getPosts();
 ---
-<Base>
+<Base description="Jejak pikir dan keteduhan kata dari M. Fathoni Yasin. Sebuah ruang arsip untuk merawat ingatan dan kembali membaca pesan-pesan beliau tentang hidup.">
   <section class="intro">
-    <h1>M. Fathony Yasin</h1>
-    <p>
-      Arsip {posts.length} tulisan beliau dari tahun 2017 hingga 2022: opini, renungan, dan catatan,
-      disimpan di sini sebagai kenangan.
-    </p>
+    <h1>M. Fathoni Yasin</h1>
+    <p>Jejak pikir dan keteduhan kata dari M. Fathoni Yasin. Sebuah ruang arsip untuk merawat ingatan dan kembali membaca pesan-pesan beliau tentang hidup.</p>
   </section>
   <ol class="post-list">
     {posts.map((post) => <PostCard post={post} />)}
