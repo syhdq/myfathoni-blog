@@ -2,7 +2,7 @@
 import { render } from 'astro:content';
 import sharp from 'sharp';
 import Base from '../../layouts/Base.astro';
-import { getPosts, formatDate, isoDate, categoryUrl, SERIES } from '../../lib/posts';
+import { getPosts, dotDate, isoDate, categoryUrl, SERIES } from '../../lib/posts';
 
 export async function getStaticPaths() {
   const posts = await getPosts(); // terbaru dulu
@@ -23,7 +23,7 @@ const coverSize = cover ? await sharp(`public${cover}`).metadata() : undefined;
   <article>
     <header class="article-header">
       <p class="meta">
-        <a href={categoryUrl(category)}>{category}</a> · <time datetime={isoDate(date)}>{formatDate(date)}</time>{part > 0 && <> · <a href={`/#${SERIES.anchor}`}>{SERIES.name}, bagian {part} dari {SERIES.ids.length}</a></>}
+        <a class="br" href={categoryUrl(category)}>{category}</a> · <time class="br" datetime={isoDate(date)}>{dotDate(date)}</time>{part > 0 && <> · <a class="br" href={`/#${SERIES.anchor}`}>{SERIES.name} {part}/{SERIES.ids.length}</a></>}
       </p>
       <h1>{title}</h1>
     </header>
@@ -31,33 +31,34 @@ const coverSize = cover ? await sharp(`public${cover}`).metadata() : undefined;
     <div class="prose">
       <Content />
     </div>
+    <p class="end mono" aria-hidden="true">[+]</p>
     <aside class="author" aria-label="Tentang penulis">
       <img src="/images/fathony.jpg" alt="" width="64" height="64" />
       <div>
         <p class="author-name"><a href="/tentang/">M. Fathoni Yasin</a></p>
         <p class="author-note">Tulisan ini bagian dari arsip almarhum, dihimpun keluarga sebagai kenangan.</p>
-        <p class="author-link"><a href="/kenangan/">Tulis kenangan untuk beliau</a></p>
+        <p class="author-link mono"><a class="br" href="/kenangan/">Tulis kenangan untuk beliau</a></p>
       </div>
     </aside>
     {(older || newer) && (
       <nav class="post-nav" aria-label="Tulisan lain">
         {older && (
           <a href={`/tulisan/${older.id}/`} rel="prev">
-            <span class="meta">Tulisan sebelumnya</span>
+            <span class="meta">← Tulisan sebelumnya</span>
             <span class="post-nav-title">{older.data.title}</span>
           </a>
         )}
         {newer && (
           <a href={`/tulisan/${newer.id}/`} rel="next" class="next">
-            <span class="meta">Tulisan berikutnya</span>
+            <span class="meta">Tulisan berikutnya →</span>
             <span class="post-nav-title">{newer.data.title}</span>
           </a>
         )}
       </nav>
     )}
     <footer class="article-footer meta">
-      <a href="/">Semua tulisan</a>
-      <a href={original_url}>Tulisan asli di WordPress</a>
+      <a class="br" href="/">Semua tulisan</a>
+      <a class="br" href={original_url}>Tulisan asli di WordPress</a>
     </footer>
   </article>
 </Base>

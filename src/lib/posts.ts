@@ -5,8 +5,9 @@ export const getPosts = async () =>
 
 export const isoDate = (d: Date) => d.toISOString().slice(0, 10);
 
-export const formatDate = (d: Date) =>
-  d.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+// Tanggal tampil sebagai DD.MM.YYYY
+export const dotDate = (d: Date) =>
+  [d.getUTCDate(), d.getUTCMonth() + 1].map((n) => String(n).padStart(2, '0')).join('.') + '.' + d.getUTCFullYear();
 
 export const CATEGORIES = ['Opini', 'Renungan', 'Catatan'] as const;
 

@@ -1,0 +1,14 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { dotDate, isoDate } from '../lib/posts';
+
+// Satu baris daftar: [ DD.MM.YYYY ]  Judul. `label` menggantikan tanggal (mis. nomor dalam seri).
+const { post, label } = Astro.props as { post: CollectionEntry<'posts'>; label?: string };
+const { title, date } = post.data;
+---
+<li class="row">
+  <a href={`/tulisan/${post.id}/`}>
+    {label ? <span class="row-date br">{label}</span> : <time class="row-date br" datetime={isoDate(date)}>{dotDate(date)}</time>}
+    <span class="row-title">{title}</span>
+  </a>
+</li>

@@ -1,7 +1,7 @@
 ---
 // Daftar tulisan dengan tab kelompok: Semua, Opini, Renungan, Catatan.
-import PostCard from './PostCard.astro';
-import { getPosts, FEATURED, SERIES, CATEGORIES, formatDate, isoDate, categoryUrl } from '../lib/posts';
+import PostRow from './PostRow.astro';
+import { getPosts, FEATURED, SERIES, CATEGORIES, dotDate, isoDate, categoryUrl } from '../lib/posts';
 
 const { active } = Astro.props as { active: 'Semua' | (typeof CATEGORIES)[number] };
 const all = await getPosts();
@@ -17,29 +17,36 @@ const rest = posts.filter((p) => !FEATURED.includes(p.id) && !SERIES.ids.include
 // Seri ditaruh di posisi tanggalnya di antara tulisan lain.
 const at = series.length ? rest.findIndex((p) => p.data.date < series[0].data.date) : -1;
 const split = at < 0 ? rest.length : at;
-const hide = active !== 'Semua';
 
 const tabs = [
   ['Semua', '/', all.length],
   ...CATEGORIES.map((c) => [c, categoryUrl(c), all.filter((p) => p.data.category === c).length]),
 ] as const;
 ---
-<nav class="tabs" id="tulisan" aria-label="Kelompok tulisan">
+<nav class="tabs mono" id="tulisan" aria-label="Kelompok tulisan">
   {tabs.map(([label, href, n]) => (
-    <a href={`${href}#tulisan`} aria-current={label === active ? 'page' : undefined}>{label}<span class="count">{n}<span class="visually-hidden"> tulisan</span></span></a>
+    <a href={`${href}#tulisan`} aria-current={label === active ? 'page' : undefined}>{label} <span class="count">{n}<span class="visually-hidden"> tulisan</span></span></a>
   ))}
 </nav>
-<ol class="post-list">
-  {featured.map((post) => <PostCard post={post} pick hideCategory={hide} />)}
-  {rest.slice(0, split).map((post) => <PostCard post={post} hideCategory={hide} />)}
+{featured.length > 0 && (
+  <>
+    <h2 class="label">Pilihan keluarga</h2>
+    <ol class="rows">{featured.map((post) => <PostRow post={post} />)}</ol>
+    <h2 class="label">Tulisan lainnya</h2>
+  </>
+)}
+<ol class="rows">
+  {rest.slice(0, split).map((post) => <PostRow post={post} />)}
   {series.length > 0 && (
-    <li class="post-card series" id={SERIES.anchor}>
-      <h2>{SERIES.name}</h2>
-      <ol class="series-list">
-        {series.map((p) => <li><a href={`/tulisan/${p.id}/`}>{p.data.title}</a></li>)}
+    <li class="row" id={SERIES.anchor}>
+      <div class="row-head">
+        <time class="row-date br" datetime={isoDate(series[0].data.date)}>{dotDate(series[0].data.date)}</time>
+        <span class="row-title">{SERIES.name} <span class="mono">· {series.length} tulisan</span></span>
+      </div>
+      <ol class="series-rows">
+        {series.map((p, i) => <PostRow post={p} label={String(i + 1).padStart(2, '0')} />)}
       </ol>
-      <p class="meta"><time datetime={isoDate(series[0].data.date)}>{formatDate(series[0].data.date)}</time> · {series.length} tulisan</p>
     </li>
   )}
-  {rest.slice(split).map((post) => <PostCard post={post} hideCategory={hide} />)}
+  {rest.slice(split).map((post) => <PostRow post={post} />)}
 </ol>

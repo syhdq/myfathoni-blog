@@ -27,13 +27,13 @@ import messages from '../data/kenangan.json';
         <p class="honeypot" hidden>
           <label>Jangan diisi: <input name="alamat" tabindex="-1" autocomplete="off" /></label>
         </p>
-        <label for="nama">Nama</label>
+        <label class="mono" for="nama">Nama</label>
         <input id="nama" name="nama" required maxlength="100" autocomplete="name" />
-        <label for="hubungan">Hubungan dengan beliau <span class="optional">(opsional)</span></label>
+        <label class="mono" for="hubungan">Hubungan dengan beliau <span class="optional">(opsional)</span></label>
         <input id="hubungan" name="hubungan" maxlength="100" placeholder="mis. rekan kerja, murid, tetangga" />
-        <label for="pesan">Pesan</label>
+        <label class="mono" for="pesan">Pesan</label>
         <textarea id="pesan" name="pesan" required rows="7" maxlength="5000"></textarea>
-        <button type="submit">Kirim</button>
+        <button class="mono br" type="submit">Kirim</button>
       </form>
     </section>
   </article>

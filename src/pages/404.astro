@@ -1,16 +1,18 @@
 ---
 import Base from '../layouts/Base.astro';
-import PostCard from '../components/PostCard.astro';
+import PostRow from '../components/PostRow.astro';
 import { getPosts } from '../lib/posts';
 
 const posts = (await getPosts()).slice(0, 3);
 ---
-<Base title="Halaman tidak ditemukan" noindex>
+<Base title="Halaman tidak ditemukan" noindex theme="dark">
   <section class="intro">
-    <h1>Halaman tidak ditemukan</h1>
-    <p>Mungkin tautannya keliru atau sudah berubah. Silakan kembali ke <a href="/">beranda</a>, atau baca salah satu tulisan terbaru beliau:</p>
+    <div>
+      <h1>Halaman tidak ditemukan</h1>
+      <p>Mungkin tautannya keliru atau sudah berubah. Silakan kembali ke <a href="/">beranda</a>, atau baca salah satu tulisan terbaru beliau:</p>
+    </div>
   </section>
-  <ol class="post-list">
-    {posts.map((post) => <PostCard post={post} />)}
+  <ol class="rows">
+    {posts.map((post) => <PostRow post={post} />)}
   </ol>
 </Base>
