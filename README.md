@@ -21,7 +21,7 @@ npm run build    # hasil di dist/
 ## Sebelum peluncuran
 
 - [ ] Teks sambutan di `src/pages/tentang.astro` (masih placeholder, ditandai `TODO`).
-- [ ] Foto: pakai atau tidak.
+- [x] Foto: `public/images/fathony.jpg`, dari ZS Academy (akademi.zakatsukses.org).
 - [ ] Ganti `site` di `astro.config.mjs` dengan domain final (dipakai sitemap dan pratinjau WhatsApp).
 - [ ] Tanyakan keluarga: ada tulisan lain di luar blog ini?
 
