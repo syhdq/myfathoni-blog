@@ -12,7 +12,9 @@ interface Props {
 }
 const NAME = 'M. Fathoni Yasin';
 const { title, description = `Arsip tulisan ${NAME}.`, image } = Astro.props;
-const fullTitle = title ? `${title} — ${NAME}` : `${NAME} — Arsip Tulisan`;
+const SITE = 'Myfathoni';
+const homeTitle = `${SITE} — Arsip Tulisan ${NAME}`;
+const fullTitle = title ? `${title} — ${SITE}` : homeTitle;
 const path = Astro.url.pathname;
 // Halaman tulisan & kategori termasuk "Beranda"
 const inSection = (href: string) =>
@@ -34,8 +36,8 @@ const nav = [
     <link rel="canonical" href={new URL(path, Astro.site)} />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <meta property="og:type" content={title ? 'article' : 'website'} />
-    <meta property="og:site_name" content={`${NAME} — Arsip Tulisan`} />
-    <meta property="og:title" content={title ?? `${NAME} — Arsip Tulisan`} />
+    <meta property="og:site_name" content={SITE} />
+    <meta property="og:title" content={title ?? homeTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={new URL(path, Astro.site)} />
     <meta property="og:image" content={new URL(image ?? '/images/fathony.jpg', Astro.site)} />
@@ -44,7 +46,7 @@ const nav = [
   <body>
     <a class="skip-link" href="#isi">Langsung ke isi</a>
     <header class="site-header wrap">
-      <a class="site-name" href="/">Myfathoni</a>
+      <a class="site-name" href="/">{SITE}</a>
       <nav aria-label="Navigasi utama">
         {nav.map(([href, label]) => (
           <a href={href} aria-current={path === href ? 'page' : inSection(href) ? 'true' : undefined}>{label}</a>
