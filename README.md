@@ -1,4 +1,4 @@
-# Arsip Tulisan Muh. Fathony
+# Arsip Tulisan M. Fathony Yasin
 
 Situs statis (Astro) berisi 18 tulisan dari https://myfathony.wordpress.com.
 
