@@ -1,0 +1,15 @@
+{
+  "name": "arsip-myfathony",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.7",
+    "@fontsource-variable/literata": "^5.3.1",
+    "astro": "^7.4.14"
+  }
+}

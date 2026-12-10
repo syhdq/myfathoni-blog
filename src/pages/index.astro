@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import PostCard from '../components/PostCard.astro';
+import { getPosts } from '../lib/posts';
+
+const posts = await getPosts();
+---
+<Base>
+  <section class="intro">
+    <h1>Muh. Fathony</h1>
+    <p>
+      Arsip {posts.length} tulisan beliau dari tahun 2017 hingga 2022: opini, renungan, dan catatan,
+      disimpan di sini sebagai kenangan.
+    </p>
+  </section>
+  <ol class="post-list">
+    {posts.map((post) => <PostCard post={post} />)}
+  </ol>
+</Base>

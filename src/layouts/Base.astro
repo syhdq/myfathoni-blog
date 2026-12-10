@@ -1,0 +1,58 @@
+---
+import '@fontsource-variable/literata';
+import '@fontsource-variable/literata/wght-italic.css';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+}
+const NAME = 'Muh. Fathony';
+const { title, description = `Arsip tulisan ${NAME}.`, image } = Astro.props;
+const fullTitle = title ? `${title} — ${NAME}` : `${NAME} — Arsip Tulisan`;
+const path = Astro.url.pathname;
+const nav = [
+  ['/', 'Beranda'],
+  ['/tentang/', 'Tentang'],
+  ['/kenangan/', 'Kenangan'],
+];
+---
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={new URL(path, Astro.site)} />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta property="og:type" content={title ? 'article' : 'website'} />
+    <meta property="og:site_name" content={`${NAME} — Arsip Tulisan`} />
+    <meta property="og:title" content={title ?? `${NAME} — Arsip Tulisan`} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={new URL(path, Astro.site)} />
+    {image && <meta property="og:image" content={new URL(image, Astro.site)} />}
+    <meta name="twitter:card" content={image ? 'summary_large_image' : 'summary'} />
+  </head>
+  <body>
+    <header class="site-header wrap">
+      <a class="site-name" href="/">{NAME}</a>
+      <nav aria-label="Navigasi utama">
+        {nav.map(([href, label]) => (
+          <a href={href} aria-current={path === href ? 'page' : undefined}>{label}</a>
+        ))}
+      </nav>
+    </header>
+    <main class="wrap">
+      <slot />
+    </main>
+    <footer class="site-footer wrap">
+      <p>
+        Tulisan aslinya terbit di
+        <a href="https://myfathony.wordpress.com">myfathony.wordpress.com</a>, 2017–2022.
+      </p>
+    </footer>
+  </body>
+</html>

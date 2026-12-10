@@ -1,0 +1,31 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { getPosts, formatDate, categoryUrl } from '../../lib/posts';
+
+export async function getStaticPaths() {
+  return (await getPosts()).map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { title, date, category, excerpt, cover, original_url } = post.data;
+const { Content } = await render(post);
+---
+<Base title={title} description={excerpt} image={cover}>
+  <article>
+    <header class="article-header">
+      <p class="meta">
+        <a href={categoryUrl(category)}>{category}</a> · <time datetime={date.toISOString().slice(0, 10)}>{formatDate(date)}</time>
+      </p>
+      <h1>{title}</h1>
+    </header>
+    {cover && <img class="cover" src={cover} alt="" />}
+    <div class="prose">
+      <Content />
+    </div>
+    <footer class="article-footer meta">
+      <a href="/">← Semua tulisan</a>
+      <a href={original_url}>Lihat tulisan asli</a>
+    </footer>
+  </article>
+</Base>
