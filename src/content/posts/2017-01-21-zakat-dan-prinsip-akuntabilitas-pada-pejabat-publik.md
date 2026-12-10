@@ -2,13 +2,13 @@
 title: "Zakat Dan Prinsip Akuntabilitas Pada Pejabat Publik"
 slug: "zakat-dan-prinsip-akuntabilitas-pada-pejabat-publik"
 category: "Opini"
-excerpt: "إِنْ تُبْدُوا الصَّدَقَاتِ فَنِعِمَّا هِيَ ۖ وَإِنْ تُخْفُوهَا وَتُؤْتُوهَا الْفُقَرَاءَ فَهُوَ خَيْرٌ لَكُمْ ۚ وَيُكَفِّرُ عَنْكُمْ مِنْ سَيِّئَاتِكُمْ ۗ وَاللَّهُ بِمَا تَعْمَلُونَ خَبِيرٌ “ Jika kamu menampakkan sedekah-sedekahmu,…"
+excerpt: "“Jika kamu menampakkan sedekah-sedekahmu, maka itu baik. Dan jika kamu menyembunyikannya dan memberikannya kepada orang-orang fakir, maka itu lebih baik bagimu dan Allah akan menghapus sebagian kesalahan-kesalahanmu. Dan…"
 original_url: "https://myfathony.wordpress.com/2017/01/21/zakat-dan-prinsip-akuntabilitas-pada-pejabat-publik/"
 date: 2017-01-21T18:32:15Z
 ---
 
 <p><img src="/images/posts/zakah-1.jpg" alt="ZAKAH" width="300" height="212" loading="lazy"></p>
-<h3 dir="rtl" lang="ar">إِنْ تُبْدُوا الصَّدَقَاتِ فَنِعِمَّا هِيَ ۖ وَإِنْ تُخْفُوهَا وَتُؤْتُوهَا الْفُقَرَاءَ فَهُوَ خَيْرٌ لَكُمْ ۚ وَيُكَفِّرُ عَنْكُمْ مِنْ سَيِّئَاتِكُمْ ۗ وَاللَّهُ بِمَا تَعْمَلُونَ خَبِيرٌ</h3>
+<h2 dir="rtl" lang="ar">إِنْ تُبْدُوا الصَّدَقَاتِ فَنِعِمَّا هِيَ ۖ وَإِنْ تُخْفُوهَا وَتُؤْتُوهَا الْفُقَرَاءَ فَهُوَ خَيْرٌ لَكُمْ ۚ وَيُكَفِّرُ عَنْكُمْ مِنْ سَيِّئَاتِكُمْ ۗ وَاللَّهُ بِمَا تَعْمَلُونَ خَبِيرٌ</h2>
 <p>&#8220;<i>Jika kamu menampakkan sedekah-sedekahmu, maka itu baik. Dan jika kamu menyembunyikannya dan memberikannya kepada orang-orang fakir, maka itu lebih baik bagimu dan Allah akan menghapus sebagian kesalahan-kesalahanmu. Dan Allah Maha Teliti atas apa yang kamu kerjakan&#8221;. (Al-Baqarah:271)</i></p>
 <p><i></i>Ibnu Katsir dalam tafsirnya mengatakan bahwa pada asalnya bersedekah dengan sembunyi-sembunyi akan lebih utama, namun jika dipandang akan membawa dampak kemaslahatan bagi orang lain, seperti memberikan tauladan kepada masyarakat agar tergerak hatinya untuk turut menunaikan zakat, maka menampakkan sedekah jauh lebih baik.</p>
 <p>Mufasir Jalaluddin al-Mahally dan Jalaluddin as-Suyuthi dalam Tafsir Jalalayn-nya lebih mendetailkan lagi pada jenis sedekahnya. Jika berupa sedekah wajib (zakat) maka yang lebih utama adalah dengan cara menampakkanya, dan jika berupa sedekah sunnah maka akan lebih utama dilakakukan dengan cara sembunyi-sembunyi.</p>
@@ -17,7 +17,7 @@ date: 2017-01-21T18:32:15Z
 <p>Dalam ayat di atas dan penjelasan beberapa tafsirnya tersirat bahwa dalam zakat ada tuntutan akuntabilitas dan transparansi dari seseorang yang harus dikontrol oleh publik dan bahkan oleh pemerintah. Tuntutan itu semakin besar jika mereka adalah para pejabat publik.</p>
 <p>Memenuhi tuntutan akuntabilitas dan transparansi tidak bisa dipertentangkan dengan sikap <em>riya&#8217;</em> dan sejenisnya, karena<em> riya&#8217;</em> termasuk amalan hati yang letaknya di hati masing-masing individu sebagaimana halnya dengan sikap ikhlas. Baik menyembunyikan maupun menampakkan amal bisa saja berpotensi menjadi riya&#8217; atau tidak ikhlas, tergantung hatinya.</p>
 <p>Bahkan meninggalkan sebuah amal karena khawatir menjadi <em>riya&#8217;</em> akan dapat jatuh ke dalam sikap <em>riya&#8217;</em> itu sendiri. Dalam hal ini Fudhail bin Iyadh mengatakan:</p>
-<h3 dir="rtl" lang="ar">تَرْكُ الْعَمَلِ لِأَجْلِ النَّاسِ رِيَاءٌ وَالْعَمَلُ لِأَجْلِ النَّاسِ شِرْكٌ</h3>
+<h2 dir="rtl" lang="ar">تَرْكُ الْعَمَلِ لِأَجْلِ النَّاسِ رِيَاءٌ وَالْعَمَلُ لِأَجْلِ النَّاسِ شِرْكٌ</h2>
 <p><i>“Meninggalkan amalan karena manusia termasuk riya’ dan beramal karena manusia termasuk syirik.”</i></p>
 <p>Zakat merupakan pokok ajaran Islam ketiga dalam rukun Islam setelah syahadat dan sholat. Menunaikanya akan mendapatkan pahala dan membersihkan jiwa, namun jika meninggalkanya akan memiliki konsekuensi hukum, baik hukum akherat maupun hukum di dunia.</p>
 <p>Penguasa dalam pemerintahan Islam berhak memaksa rakyatnya yang telah masuk kategori <em>muzaki</em> untuk berzakat. Maka perintah dalam Al-quran menggunakan kata &#8216;ambillah&#8217; atau ‘pungutlah’ (خذ) yang identik dengan hak untuk memaksa.</p>

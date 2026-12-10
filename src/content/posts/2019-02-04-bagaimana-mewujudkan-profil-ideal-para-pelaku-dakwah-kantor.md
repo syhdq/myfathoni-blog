@@ -2,7 +2,7 @@
 title: "Bagaimana Mewujudkan Profil Ideal Para Pelaku Dakwah Kantor?"
 slug: "bagaimana-mewujudkan-profil-ideal-para-pelaku-dakwah-kantor"
 category: "Opini"
-excerpt: "Kegiatan dakwah kantor harus dilaksanakan secara terintegrasi mulai dengan menciptakan awareness terhadap Islam . Dalam tulisan yang lalu telah diuraikan mengenai 7 profil ideal individu kantor. Maka saatnya…"
+excerpt: "Kegiatan dakwah kantor harus dilaksanakan secara terintegrasi mulai dengan menciptakan awareness terhadap Islam. Dalam tulisan yang lalu telah diuraikan mengenai 7 profil ideal individu kantor. Maka saatnya kita…"
 original_url: "https://myfathony.wordpress.com/2019/02/04/bagaimana-mewujudkan-profil-ideal-para-pelaku-dakwah-kantor/"
 cover: "/images/posts/pembentukan-karakter.jpg"
 date: 2019-02-04T11:00:57Z

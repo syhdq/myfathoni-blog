@@ -2,7 +2,7 @@
 title: "7 Profil Account Dakwah Perusahaan: Kapasitas Internal"
 slug: "7-profil-account-dakwah-perusahaan-kapasitas-internal"
 category: "Opini"
-excerpt: "P ribadi yang dinamis, kreatif dan invoatif adalah mereka yang memiliki sikap b ersemangat untuk melakukan perubahan menjadi lebih baik , b aik dalam lingkup pribadi ataupun dalam…"
+excerpt: "Pribadi yang dinamis, kreatif dan invoatif adalah mereka yang memiliki sikap bersemangat untuk melakukan perubahan menjadi lebih baik, baik dalam lingkup pribadi ataupun dalam lingkup masyarakat di sekitarnya.…"
 original_url: "https://myfathony.wordpress.com/2019/02/04/7-profil-account-dakwah-perusahaan-kapasitas-internal/"
 cover: "/images/posts/7-profil-adp.jpg"
 date: 2019-02-04T10:36:45Z

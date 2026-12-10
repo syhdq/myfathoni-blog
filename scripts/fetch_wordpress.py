@@ -91,17 +91,22 @@ def clean(body):
     body = re.sub(r"\s+</p>", "</p>", body)
     body = re.sub(r"<p>(?:\s|<br\s*/?>)*</p>", "", body)
     body = re.sub(r"<(p|h3)>(.*?)</\1>", mark_rtl, body, flags=re.S)
+    # Isi tidak punya h2; h3 langsung di bawah judul (h1) melompati satu tingkat.
+    body = re.sub(r"<(/?)h3\b", r"<\1h2", body)
     # Baris berindentasi 4 spasi akan dibaca Markdown sebagai blok kode.
     body = "\n".join(line.strip() for line in body.splitlines())
     return re.sub(r"\n{3,}", "\n\n", body).strip() + "\n"
 
 
 def plain(s):
+    # Tag inline dibuang tanpa spasi ("<strong>P</strong>ribadi" -> "Pribadi"); tag blok jadi spasi.
+    s = re.sub(r"</?(?:em|strong|i|b|span|a|sup|sub)\b[^>]*>", "", s)
     s = html.unescape(re.sub(r"<[^>]+>", " ", s)).replace("\xa0", " ")
     return re.sub(r"\s+", " ", s).strip()
 
 
 def excerpt(body, words=28):
+    body = re.sub(r'<(p|h2)[^>]*dir="rtl"[^>]*>.*?</\1>', " ", body, flags=re.S)  # ayat Arab bukan cuplikan
     w = plain(body).split()
     return " ".join(w[:words]) + ("…" if len(w) > words else "")
 

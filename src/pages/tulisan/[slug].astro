@@ -1,5 +1,6 @@
 ---
 import { render } from 'astro:content';
+import sharp from 'sharp';
 import Base from '../../layouts/Base.astro';
 import { getPosts, formatDate, isoDate, categoryUrl } from '../../lib/posts';
 
@@ -14,6 +15,8 @@ export async function getStaticPaths() {
 const { post, older, newer } = Astro.props;
 const { title, date, category, excerpt, cover, original_url } = post.data;
 const { Content } = await render(post);
+// Ukuran sampul dibaca saat build supaya halaman tidak bergeser ketika gambar dimuat.
+const coverSize = cover ? await sharp(`public${cover}`).metadata() : undefined;
 ---
 <Base title={title} description={excerpt} image={cover}>
   <article>
@@ -23,7 +26,7 @@ const { Content } = await render(post);
       </p>
       <h1>{title}</h1>
     </header>
-    {cover && <img class="cover" src={cover} alt="" />}
+    {cover && <img class="cover" src={cover} alt="" width={coverSize?.width} height={coverSize?.height} />}
     <div class="prose">
       <Content />
     </div>

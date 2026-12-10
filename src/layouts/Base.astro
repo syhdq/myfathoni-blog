@@ -1,6 +1,8 @@
 ---
 import '@fontsource-variable/literata';
 import '@fontsource-variable/literata/wght-italic.css';
+import '@fontsource/amiri/arabic-400.css';
+import '@fontsource/amiri/arabic-700.css';
 import '../styles/global.css';
 
 interface Props {
@@ -12,6 +14,9 @@ const NAME = 'M. Fathony Yasin';
 const { title, description = `Arsip tulisan ${NAME}.`, image } = Astro.props;
 const fullTitle = title ? `${title} — ${NAME}` : `${NAME} — Arsip Tulisan`;
 const path = Astro.url.pathname;
+// Halaman tulisan & kategori termasuk "Beranda"
+const inSection = (href: string) =>
+  href === '/' ? !nav.some(([h]) => h !== '/' && path.startsWith(h)) : path.startsWith(href);
 const nav = [
   ['/', 'Beranda'],
   ['/tentang/', 'Tentang'],
@@ -33,19 +38,20 @@ const nav = [
     <meta property="og:title" content={title ?? `${NAME} — Arsip Tulisan`} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={new URL(path, Astro.site)} />
-    {image && <meta property="og:image" content={new URL(image, Astro.site)} />}
+    <meta property="og:image" content={new URL(image ?? '/images/fathony.jpg', Astro.site)} />
     <meta name="twitter:card" content={image ? 'summary_large_image' : 'summary'} />
   </head>
   <body>
+    <a class="skip-link" href="#isi">Langsung ke isi</a>
     <header class="site-header wrap">
       <a class="site-name" href="/">{NAME}</a>
       <nav aria-label="Navigasi utama">
         {nav.map(([href, label]) => (
-          <a href={href} aria-current={path === href ? 'page' : undefined}>{label}</a>
+          <a href={href} aria-current={path === href ? 'page' : inSection(href) ? 'true' : undefined}>{label}</a>
         ))}
       </nav>
     </header>
-    <main class="wrap">
+    <main class="wrap" id="isi">
       <slot />
     </main>
     <footer class="site-footer wrap">

@@ -2,7 +2,7 @@
 title: "myTelkomsel"
 slug: "mytelkomsel"
 category: "Catatan"
-excerpt: "“ Sering kali Allah menurunkan kasih sayang Nya kepada hamba Nya hanya karena alasan yang sangat sederhana “ Hari ini adalah hari terakhir saya di Telkomsel. Hampir 20…"
+excerpt: "“Sering kali Allah menurunkan kasih sayang Nya kepada hamba Nya hanya karena alasan yang sangat sederhana“ Hari ini adalah hari terakhir saya di Telkomsel. Hampir 20 tahun saya…"
 original_url: "https://myfathony.wordpress.com/2018/06/19/mytelkomsel/"
 cover: "/images/posts/mytelkomsel.png"
 date: 2018-06-19T15:46:57Z

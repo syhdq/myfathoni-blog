@@ -37,4 +37,18 @@ import messages from '../data/kenangan.json';
       </form>
     </section>
   </article>
+  <script>
+    // Cegah kiriman ganda pada koneksi lambat.
+    const form = document.querySelector<HTMLFormElement>('form[name="kenangan"]')!;
+    const button = form.querySelector('button')!;
+    form.addEventListener('submit', () => {
+      button.disabled = true;
+      button.textContent = 'Mengirim…';
+    });
+    // Tombol kembali dari halaman terima kasih memulihkan halaman dari cache: aktifkan lagi.
+    window.addEventListener('pageshow', () => {
+      button.disabled = false;
+      button.textContent = 'Kirim';
+    });
+  </script>
 </Base>

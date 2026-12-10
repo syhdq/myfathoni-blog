@@ -1,12 +1,12 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-import { formatDate, isoDate } from '../lib/posts';
+import { formatDate, isoDate, categoryUrl } from '../lib/posts';
 
 const { post } = Astro.props as { post: CollectionEntry<'posts'> };
 const { title, date, category, excerpt } = post.data;
 ---
 <li class="post-card">
-  <p class="meta"><time datetime={isoDate(date)}>{formatDate(date)}</time> · {category}</p>
+  <p class="meta"><time datetime={isoDate(date)}>{formatDate(date)}</time> · <a href={categoryUrl(category)}>{category}</a></p>
   <h2><a href={`/tulisan/${post.id}/`}>{title}</a></h2>
   <p class="excerpt">{excerpt}</p>
 </li>

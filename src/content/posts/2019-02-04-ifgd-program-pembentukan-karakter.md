@@ -2,7 +2,7 @@
 title: "IFGD, Program Pembentukan Karakter"
 slug: "ifgd-program-pembentukan-karakter"
 category: "Opini"
-excerpt: "Muatan IFGD dirancang dengan menggabungkan aspek ruhiyyah (ruhani), fikriyyah (pemikiran/wawasan) dan penugasan . Islamic Focus Group Discussion (IFGD) adalah forum khusus bagi mereka yang ingin memahami Islam lebih…"
+excerpt: "Muatan IFGD dirancang dengan menggabungkan aspek ruhiyyah (ruhani), fikriyyah (pemikiran/wawasan) dan penugasan. Islamic Focus Group Discussion (IFGD) adalah forum khusus bagi mereka yang ingin memahami Islam lebih mendalam…"
 original_url: "https://myfathony.wordpress.com/2019/02/04/ifgd-program-pembentukan-karakter/"
 cover: "/images/posts/ifgd.jpg"
 date: 2019-02-04T11:05:24Z
