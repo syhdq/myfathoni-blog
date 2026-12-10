@@ -16,10 +16,9 @@ const { name, posts } = Astro.props;
 ---
 <Base title={name} description={`Tulisan M. Fathoni Yasin dalam kategori ${name}.`}>
   <section class="intro">
-    <p class="meta">Kategori</p>
-    <h1>{name}</h1>
+    <h1>Kategori {name}</h1>
   </section>
   <ol class="post-list">
-    {posts.map((post) => <PostCard post={post} />)}
+    {posts.map((post) => <PostCard post={post} hideCategory />)}
   </ol>
 </Base>

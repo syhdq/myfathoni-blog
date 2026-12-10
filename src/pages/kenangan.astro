@@ -50,5 +50,25 @@ import messages from '../data/kenangan.json';
       button.disabled = false;
       button.textContent = 'Kirim';
     });
+
+    // Simpan draf di perangkat supaya pesan panjang tidak hilang bila koneksi putus atau tab tertutup.
+    // Dihapus di halaman terima kasih.
+    const KEY = 'kenangan-draf';
+    const fields = ['nama', 'hubungan', 'pesan'].map((n) => form.elements.namedItem(n) as HTMLInputElement);
+    try {
+      const draft = JSON.parse(localStorage.getItem(KEY) ?? '{}');
+      for (const f of fields) if (!f.value && draft[f.name]) f.value = draft[f.name];
+    } catch {}
+    form.addEventListener('input', () => {
+      localStorage.setItem(KEY, JSON.stringify(Object.fromEntries(fields.map((f) => [f.name, f.value]))));
+    });
+
+    // Pesan validasi berbahasa Indonesia, bukan bawaan browser.
+    const required: Record<string, string> = { nama: 'Mohon isi nama Anda.', pesan: 'Mohon tulis pesan Anda.' };
+    for (const f of fields) {
+      if (!required[f.name]) continue;
+      f.addEventListener('invalid', () => f.setCustomValidity(f.value.trim() ? '' : required[f.name]));
+      f.addEventListener('input', () => f.setCustomValidity(''));
+    }
   </script>
 </Base>

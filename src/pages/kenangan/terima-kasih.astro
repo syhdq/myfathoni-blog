@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 ---
-<Base title="Terima kasih">
+<Base title="Terima kasih" noindex>
   <article>
     <header class="article-header">
       <h1>Terima kasih</h1>
@@ -11,4 +11,8 @@ import Base from '../../layouts/Base.astro';
       <p><a href="/">← Kembali ke beranda</a></p>
     </div>
   </article>
+  <script>
+    // Pesan sudah terkirim: draf di perangkat tidak diperlukan lagi.
+    localStorage.removeItem('kenangan-draf');
+  </script>
 </Base>

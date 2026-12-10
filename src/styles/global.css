@@ -50,7 +50,7 @@ h1, h2, h3 { line-height: 1.25; font-weight: 600; letter-spacing: -0.01em; text-
 
 .meta {
   font-family: var(--sans);
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   letter-spacing: 0.01em;
   color: var(--muted);
 }
@@ -101,18 +101,22 @@ h1, h2, h3 { line-height: 1.25; font-weight: 600; letter-spacing: -0.01em; text-
   margin-top: 6rem;
   padding-block: 0 3rem;
   font-family: var(--sans);
-  font-size: 0.85rem;
+  font-size: 0.9375rem;
   color: var(--muted);
 }
 
 /* Beranda */
 .intro { padding-block: 3rem 2rem; }
+.intro-portrait { display: block; width: 5.5rem; height: 5.5rem; border-radius: 50%; object-fit: cover; margin-bottom: 1.5rem; }
 .intro h1 { font-size: clamp(2.4rem, 1.6rem + 4vw, 3.6rem); font-weight: 500; margin: 0 0 1rem; }
-.intro p { margin: 0; color: var(--muted); }
+.intro p { margin: 0; color: var(--muted); text-wrap: pretty; }
 .intro .meta { margin-bottom: 0.25rem; }
 
 .post-list { list-style: none; margin: 0; padding: 0; }
-.post-card { padding-block: 1.75rem; border-top: 1px solid var(--rule); }
+.post-card { position: relative; padding-block: 1.75rem; border-top: 1px solid var(--rule); }
+.post-card h2 a::after { content: ''; position: absolute; inset: 0; }
+.post-card .meta a { position: relative; z-index: 1; }
+.post-card:hover h2 a { color: var(--accent); }
 .post-card .meta { margin: 0 0 0.35rem; }
 .post-card h2 { font-size: 1.35rem; margin: 0 0 0.4rem; }
 .post-card h2 a { text-decoration: none; }
@@ -140,10 +144,11 @@ h1, h2, h3 { line-height: 1.25; font-weight: 600; letter-spacing: -0.01em; text-
 .prose img { display: block; max-width: 100%; height: auto; margin: 2rem auto; border-radius: 4px; }
 .prose figure { margin: 2rem 0; }
 .prose figure img { margin: 0 auto; }
-.prose figcaption { font-family: var(--sans); font-size: 0.8rem; color: var(--muted); text-align: center; margin-top: 0.5rem; }
+.prose figcaption { font-family: var(--sans); font-size: 0.875rem; color: var(--muted); text-align: center; margin-top: 0.5rem; }
 .prose blockquote { margin: 1.5em 0; padding-left: 1.2em; border-left: 2px solid var(--accent); color: var(--muted); }
 .prose ul, .prose ol { padding-left: 1.4em; }
 .prose [lang='ar'] { font-family: var(--arabic); font-size: 1.35em; line-height: 2.1; text-align: right; }
+.prose [lang='ar'] em, .prose [lang='ar'] i { font-style: normal; } /* Amiri tanpa italic; huruf Al-Qur'an tegak */
 .prose .signature { margin-top: 2em; color: var(--muted); font-style: italic; }
 
 .article-footer {
@@ -163,7 +168,7 @@ h1, h2, h3 { line-height: 1.25; font-weight: 600; letter-spacing: -0.01em; text-
 
 .form-section h2 { font-size: 1.4rem; margin: 0 0 0.5rem; }
 .form-section > p { color: var(--muted); margin: 0 0 1.5rem; }
-form { display: grid; gap: 0.4rem; font-family: var(--sans); font-size: 0.95rem; }
+form { display: grid; gap: 0.4rem; font-family: var(--sans); font-size: 1rem; }
 form label { margin-top: 0.8rem; font-weight: 500; }
 form .optional { color: var(--muted); font-weight: 400; }
 form input, form textarea {
@@ -209,9 +214,11 @@ form button:disabled { opacity: 0.6; cursor: wait; }
 .author img { flex: none; width: 4rem; height: 4rem; border-radius: 50%; object-fit: cover; }
 .author p { margin: 0; }
 .author-name { font-weight: 600; line-height: 1.3; }
+.author-name a, .author-link a { display: inline-block; padding-block: 0.6rem; margin-block: -0.6rem; }
 .author-name a { text-decoration: none; }
+.author-link { margin-top: 0.75rem !important; }
+.author-link a { text-decoration-line: underline; }
 .author-note { color: var(--muted); font-size: 0.95em; line-height: 1.55; margin-top: 0.25rem !important; }
-.author .meta { margin-top: 0.5rem !important; }
 
 .post-nav {
   display: grid;
@@ -234,8 +241,13 @@ form button:disabled { opacity: 0.6; cursor: wait; }
 }
 
 /* Garis footer selebar kolom teks, bukan selebar layar */
-.site-footer > p { border-top: 1px solid var(--rule); padding-top: 2rem; margin: 0; }
+.site-footer > p { border-top: 1px solid var(--rule); padding-top: 2rem; margin: 0; text-wrap: pretty; }
 
 @media (prefers-color-scheme: dark) {
-  .cover, .prose img { filter: brightness(0.88); }
+  .cover, .prose img, .portrait img, .author img, .intro-portrait { filter: brightness(0.88); }
+}
+
+/* Latar putih foto studio menyatu dengan warna kertas */
+@media (prefers-color-scheme: light) {
+  .portrait img, .author img, .intro-portrait { mix-blend-mode: multiply; }
 }

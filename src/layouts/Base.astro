@@ -9,16 +9,17 @@ interface Props {
   title?: string;
   description?: string;
   image?: string;
+  noindex?: boolean;
 }
 const NAME = 'M. Fathoni Yasin';
-const { title, description = `Arsip tulisan ${NAME}.`, image } = Astro.props;
+const { title, description = `Arsip tulisan ${NAME}.`, image, noindex = false } = Astro.props;
 const SITE = 'Myfathoni';
 const homeTitle = `${SITE} — Arsip Tulisan ${NAME}`;
 const fullTitle = title ? `${title} — ${SITE}` : homeTitle;
 const path = Astro.url.pathname;
-// Halaman tulisan & kategori termasuk "Beranda"
+// Halaman tulisan & kategori termasuk "Beranda"; 404 tidak menandai apa pun
 const inSection = (href: string) =>
-  href === '/' ? !nav.some(([h]) => h !== '/' && path.startsWith(h)) : path.startsWith(href);
+  href === '/' ? path.startsWith('/tulisan/') || path.startsWith('/kategori/') : path.startsWith(href);
 const nav = [
   ['/', 'Beranda'],
   ['/tentang/', 'Tentang'],
@@ -33,6 +34,7 @@ const nav = [
     <meta name="color-scheme" content="light dark" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={new URL(path, Astro.site)} />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <meta property="og:type" content={title ? 'article' : 'website'} />
