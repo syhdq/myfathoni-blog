@@ -1,48 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
-import PostCard from '../components/PostCard.astro';
-import { getPosts, FEATURED, SERIES, formatDate, isoDate } from '../lib/posts';
-
-const posts = await getPosts();
-const byId = new Map(posts.map((p) => [p.id, p]));
-const pick = (id: string) => {
-  const p = byId.get(id);
-  if (!p) throw new Error(`Tulisan tidak ditemukan: ${id}`);
-  return p;
-};
-const featured = FEATURED.map(pick);
-const series = SERIES.ids.map(pick).sort((a, b) => a.data.date.valueOf() - b.data.date.valueOf());
-const rest = posts.filter((p) => !FEATURED.includes(p.id) && !SERIES.ids.includes(p.id));
-// Seri ditaruh di posisi tanggalnya di antara tulisan lain.
-const at = rest.findIndex((p) => p.data.date < series[0].data.date);
-const split = at < 0 ? rest.length : at;
+import Intro from '../components/Intro.astro';
+import PostIndex from '../components/PostIndex.astro';
 ---
 <Base description="Jejak pikir dan keteduhan kata dari M. Fathoni Yasin. Sebuah ruang arsip untuk merawat ingatan dan kembali membaca pesan-pesan beliau tentang hidup.">
-  <section class="intro">
-    <img class="intro-portrait" src="/images/fathony.jpg" alt="" width="88" height="88" />
-    <h1>M. Fathoni Yasin</h1>
-    <p>Jejak pikir dan keteduhan kata dari M. Fathoni Yasin. Sebuah ruang arsip untuk merawat ingatan dan kembali membaca pesan-pesan beliau tentang hidup.</p>
-  </section>
-
-  <section aria-labelledby="pilihan">
-    <h2 class="list-heading" id="pilihan">Pilihan keluarga</h2>
-    <ol class="post-list">
-      {featured.map((post) => <PostCard post={post} level={3} />)}
-    </ol>
-  </section>
-
-  <section aria-labelledby="lainnya">
-    <h2 class="list-heading" id="lainnya">Tulisan lainnya</h2>
-    <ol class="post-list">
-      {rest.slice(0, split).map((post) => <PostCard post={post} level={3} />)}
-      <li class="post-card series" id={SERIES.anchor}>
-        <p class="meta"><time datetime={isoDate(series[0].data.date)}>{formatDate(series[0].data.date)}</time> · {series.length} tulisan</p>
-        <h3>{SERIES.name}</h3>
-        <ol class="series-list">
-          {series.map((p) => <li><a href={`/tulisan/${p.id}/`}>{p.data.title}</a></li>)}
-        </ol>
-      </li>
-      {rest.slice(split).map((post) => <PostCard post={post} level={3} />)}
-    </ol>
-  </section>
+  <Intro />
+  <PostIndex active="Semua" />
 </Base>

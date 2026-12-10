@@ -1,0 +1,45 @@
+---
+// Daftar tulisan dengan tab kelompok: Semua, Opini, Renungan, Catatan.
+import PostCard from './PostCard.astro';
+import { getPosts, FEATURED, SERIES, CATEGORIES, formatDate, isoDate, categoryUrl } from '../lib/posts';
+
+const { active } = Astro.props as { active: 'Semua' | (typeof CATEGORIES)[number] };
+const all = await getPosts();
+for (const id of [...FEATURED, ...SERIES.ids])
+  if (!all.some((p) => p.id === id)) throw new Error(`Tulisan tidak ditemukan: ${id}`);
+
+const posts = active === 'Semua' ? all : all.filter((p) => p.data.category === active);
+const featured = FEATURED.flatMap((id) => posts.filter((p) => p.id === id));
+const series = posts
+  .filter((p) => SERIES.ids.includes(p.id))
+  .sort((a, b) => a.data.date.valueOf() - b.data.date.valueOf());
+const rest = posts.filter((p) => !FEATURED.includes(p.id) && !SERIES.ids.includes(p.id));
+// Seri ditaruh di posisi tanggalnya di antara tulisan lain.
+const at = series.length ? rest.findIndex((p) => p.data.date < series[0].data.date) : -1;
+const split = at < 0 ? rest.length : at;
+const hide = active !== 'Semua';
+
+const tabs = [
+  ['Semua', '/', all.length],
+  ...CATEGORIES.map((c) => [c, categoryUrl(c), all.filter((p) => p.data.category === c).length]),
+] as const;
+---
+<nav class="tabs" id="tulisan" aria-label="Kelompok tulisan">
+  {tabs.map(([label, href, n]) => (
+    <a href={`${href}#tulisan`} aria-current={label === active ? 'page' : undefined}>{label}<span class="count">{n}<span class="visually-hidden"> tulisan</span></span></a>
+  ))}
+</nav>
+<ol class="post-list">
+  {featured.map((post) => <PostCard post={post} pick hideCategory={hide} />)}
+  {rest.slice(0, split).map((post) => <PostCard post={post} hideCategory={hide} />)}
+  {series.length > 0 && (
+    <li class="post-card series" id={SERIES.anchor}>
+      <h2>{SERIES.name}</h2>
+      <ol class="series-list">
+        {series.map((p) => <li><a href={`/tulisan/${p.id}/`}>{p.data.title}</a></li>)}
+      </ol>
+      <p class="meta"><time datetime={isoDate(series[0].data.date)}>{formatDate(series[0].data.date)}</time> · {series.length} tulisan</p>
+    </li>
+  )}
+  {rest.slice(split).map((post) => <PostCard post={post} hideCategory={hide} />)}
+</ol>

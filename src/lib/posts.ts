@@ -8,6 +8,8 @@ export const isoDate = (d: Date) => d.toISOString().slice(0, 10);
 export const formatDate = (d: Date) =>
   d.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 
+export const CATEGORIES = ['Opini', 'Renungan', 'Catatan'] as const;
+
 export const categoryUrl = (c: string) => `/kategori/${c.toLowerCase()}/`;
 
 // Pilihan keluarga, tampil paling atas di beranda (urutan sesuai keinginan keluarga).

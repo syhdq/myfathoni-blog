@@ -1,24 +1,16 @@
 ---
 import Base from '../../layouts/Base.astro';
-import PostCard from '../../components/PostCard.astro';
-import { getPosts } from '../../lib/posts';
+import Intro from '../../components/Intro.astro';
+import PostIndex from '../../components/PostIndex.astro';
+import { CATEGORIES } from '../../lib/posts';
 
-export async function getStaticPaths() {
-  const posts = await getPosts();
-  const names = [...new Set(posts.map((p) => p.data.category))];
-  return names.map((name) => ({
-    params: { kategori: name.toLowerCase() },
-    props: { name, posts: posts.filter((p) => p.data.category === name) },
-  }));
+export function getStaticPaths() {
+  return CATEGORIES.map((name) => ({ params: { kategori: name.toLowerCase() }, props: { name } }));
 }
 
-const { name, posts } = Astro.props;
+const { name } = Astro.props;
 ---
 <Base title={name} description={`Tulisan M. Fathoni Yasin dalam kategori ${name}.`}>
-  <section class="intro">
-    <h1>Kategori {name}</h1>
-  </section>
-  <ol class="post-list">
-    {posts.map((post) => <PostCard post={post} hideCategory />)}
-  </ol>
+  <Intro />
+  <PostIndex active={name} />
 </Base>
