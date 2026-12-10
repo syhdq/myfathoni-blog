@@ -114,12 +114,20 @@ h1, h2, h3 { line-height: 1.25; font-weight: 600; letter-spacing: -0.01em; text-
 
 .post-list { list-style: none; margin: 0; padding: 0; }
 .post-card { position: relative; padding-block: 1.75rem; border-top: 1px solid var(--rule); }
-.post-card h2 a::after { content: ''; position: absolute; inset: 0; }
+.post-card :is(h2, h3) a::after { content: ''; position: absolute; inset: 0; }
 .post-card .meta a { position: relative; z-index: 1; }
-.post-card:hover h2 a { color: var(--accent); }
+.post-card:hover :is(h2, h3) a { color: var(--accent); }
+
+.list-heading { font-size: 1.15rem; font-weight: 600; margin: 3rem 0 0.5rem; }
+.intro + section .list-heading { margin-top: 1rem; }
+.series-list { margin: 0.5rem 0 0; padding-left: 1.4em; }
+.series-list li { padding-left: 0.2em; }
+.series-list li::marker { color: var(--muted); font-size: 0.9em; }
+.series-list a { display: block; padding-block: 0.6rem; text-decoration: none; line-height: 1.4; }
+.series-list a:hover { color: var(--accent); }
 .post-card .meta { margin: 0 0 0.35rem; }
-.post-card h2 { font-size: 1.35rem; margin: 0 0 0.4rem; }
-.post-card h2 a { text-decoration: none; }
+.post-card :is(h2, h3) { font-size: 1.35rem; margin: 0 0 0.4rem; }
+.post-card :is(h2, h3) a { text-decoration: none; }
 .post-card .excerpt {
   margin: 0;
   color: var(--muted);

@@ -2,11 +2,12 @@
 import type { CollectionEntry } from 'astro:content';
 import { formatDate, isoDate, categoryUrl } from '../lib/posts';
 
-const { post, hideCategory = false } = Astro.props as { post: CollectionEntry<'posts'>; hideCategory?: boolean };
+const { post, hideCategory = false, level = 2 } = Astro.props as { post: CollectionEntry<'posts'>; hideCategory?: boolean; level?: 2 | 3 };
+const H = level === 3 ? 'h3' : 'h2';
 const { title, date, category, excerpt } = post.data;
 ---
 <li class="post-card">
   <p class="meta"><time datetime={isoDate(date)}>{formatDate(date)}</time>{!hideCategory && <> · <a href={categoryUrl(category)}>{category}</a></>}</p>
-  <h2><a href={`/tulisan/${post.id}/`}>{title}</a></h2>
+  <H><a href={`/tulisan/${post.id}/`}>{title}</a></H>
   <p class="excerpt">{excerpt}</p>
 </li>

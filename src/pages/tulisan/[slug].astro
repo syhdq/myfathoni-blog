@@ -2,7 +2,7 @@
 import { render } from 'astro:content';
 import sharp from 'sharp';
 import Base from '../../layouts/Base.astro';
-import { getPosts, formatDate, isoDate, categoryUrl } from '../../lib/posts';
+import { getPosts, formatDate, isoDate, categoryUrl, SERIES } from '../../lib/posts';
 
 export async function getStaticPaths() {
   const posts = await getPosts(); // terbaru dulu
@@ -15,6 +15,7 @@ export async function getStaticPaths() {
 const { post, older, newer } = Astro.props;
 const { title, date, category, excerpt, cover, original_url } = post.data;
 const { Content } = await render(post);
+const part = SERIES.ids.indexOf(post.id) + 1;
 // Ukuran sampul dibaca saat build supaya halaman tidak bergeser ketika gambar dimuat.
 const coverSize = cover ? await sharp(`public${cover}`).metadata() : undefined;
 ---
@@ -22,7 +23,7 @@ const coverSize = cover ? await sharp(`public${cover}`).metadata() : undefined;
   <article>
     <header class="article-header">
       <p class="meta">
-        <a href={categoryUrl(category)}>{category}</a> · <time datetime={isoDate(date)}>{formatDate(date)}</time>
+        <a href={categoryUrl(category)}>{category}</a> · <time datetime={isoDate(date)}>{formatDate(date)}</time>{part > 0 && <> · <a href={`/#${SERIES.anchor}`}>{SERIES.name}, bagian {part} dari {SERIES.ids.length}</a></>}
       </p>
       <h1>{title}</h1>
     </header>
