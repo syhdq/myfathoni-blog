@@ -25,16 +25,19 @@ npm run build    # hasil di dist/
 - [ ] Ganti `site` di `astro.config.mjs` dengan domain final (dipakai sitemap dan pratinjau WhatsApp).
 - [ ] Tanyakan keluarga: ada tulisan lain di luar blog ini?
 
-## Deploy (Netlify)
+## Deploy (GitHub Pages)
 
-1. Push repo ke GitHub, lalu di Netlify: *Add new site → Import from Git*. Build command `npm run build`, publish dir `dist`.
-2. Di *Site configuration → Forms*, aktifkan **form detection**, lalu deploy ulang.
-3. Di *Forms → Form notifications*, tambahkan notifikasi email ke pemilik.
-4. Uji: kirim satu pesan dari `/kenangan/`, pastikan email masuk.
+Setiap push ke `main` dirakit dan diterbitkan otomatis oleh `.github/workflows/deploy.yml`. Domain diatur lewat `public/CNAME`.
+
+1. GitHub → *Settings → Pages → Build and deployment → Source*: **GitHub Actions**.
+2. DNS di Hostinger: empat record A `@` ke `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`; CNAME `www` ke `syhdq.github.io`.
+3. Setelah sertifikat terbit, centang **Enforce HTTPS** di halaman yang sama.
+
+Formulir Kenangan memakai [Web3Forms](https://web3forms.com): isi `WEB3FORMS_KEY` di `src/pages/kenangan.astro` dengan kunci akses yang dikirim ke email keluarga. Uji: kirim satu pesan dari `/kenangan/`, pastikan email masuk.
 
 ## Menampilkan pesan Kenangan
 
-Kiriman tidak pernah tampil otomatis. Salin pesan yang dipilih ke `src/data/kenangan.json`, lalu commit (Netlify build ulang otomatis):
+Kiriman tidak pernah tampil otomatis. Salin pesan yang dipilih ke `src/data/kenangan.json`, lalu commit (situs dirakit ulang otomatis):
 
 ```json
 [
