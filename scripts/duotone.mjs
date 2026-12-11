@@ -2,7 +2,7 @@
 // node scripts/duotone.mjs [bayangan] [terang] [keluaran]
 import sharp from 'sharp';
 
-const [, , dark = '0a0a09', light = 'b4552d', out = 'public/images/fathony-duotone.jpg'] = process.argv;
+const [, , dark = '2a1a10', light = 'efe4d0', out = 'public/images/fathony-duotone.jpg'] = process.argv;
 const rgb = (hex) => [0, 2, 4].map((i) => parseInt(hex.slice(i, i + 2), 16));
 const [d, l] = [rgb(dark), rgb(light)];
 

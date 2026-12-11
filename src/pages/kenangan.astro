@@ -21,7 +21,7 @@ import messages from '../data/kenangan.json';
 
     <section class="form-section">
       <h2 class={messages.length > 0 ? undefined : 'visually-hidden'}>Kirim kenangan</h2>
-      <p>Pesan akan dibaca oleh keluarga terlebih dahulu dan ditampilkan secara selektif.</p>
+      <p>Pesan akan dibaca oleh keluarga terlebih dahulu dan ditampilkan secara selektif, bersama nama Anda dan hubungan Anda dengan beliau.</p>
       <form name="kenangan" method="POST" action="/kenangan/terima-kasih/" data-netlify="true" netlify-honeypot="alamat">
         <input type="hidden" name="form-name" value="kenangan" />
         <p class="honeypot" hidden>
