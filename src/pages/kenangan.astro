@@ -20,7 +20,7 @@ import messages from '../data/kenangan.json';
     )}
 
     <section class="form-section">
-      <h2>Kirim kenangan</h2>
+      <h2 class={messages.length > 0 ? undefined : 'visually-hidden'}>Kirim kenangan</h2>
       <p>Pesan akan dibaca oleh keluarga terlebih dahulu dan ditampilkan secara selektif.</p>
       <form name="kenangan" method="POST" action="/kenangan/terima-kasih/" data-netlify="true" netlify-honeypot="alamat">
         <input type="hidden" name="form-name" value="kenangan" />
@@ -38,10 +38,27 @@ import messages from '../data/kenangan.json';
     </section>
   </article>
   <script>
-    // Cegah kiriman ganda pada koneksi lambat.
     const form = document.querySelector<HTMLFormElement>('form[name="kenangan"]')!;
     const button = form.querySelector('button')!;
-    form.addEventListener('submit', () => {
+    const fields = ['nama', 'hubungan', 'pesan'].map((n) => form.elements.namedItem(n) as HTMLInputElement);
+
+    // Pesan validasi berbahasa Indonesia, bukan bawaan browser. Isian berisi spasi saja dianggap kosong.
+    const required: Record<string, string> = { nama: 'Mohon isi nama Anda.', pesan: 'Mohon tulis pesan Anda.' };
+    for (const f of fields) {
+      if (!required[f.name]) continue;
+      f.addEventListener('invalid', () => f.setCustomValidity(f.value.trim() ? '' : required[f.name]));
+      f.addEventListener('input', () => f.setCustomValidity(''));
+    }
+
+    form.addEventListener('submit', (e) => {
+      const empty = fields.find((f) => required[f.name] && !f.value.trim());
+      if (empty) {
+        e.preventDefault();
+        empty.setCustomValidity(required[empty.name]);
+        empty.reportValidity();
+        return;
+      }
+      // Cegah kiriman ganda pada koneksi lambat.
       button.disabled = true;
       button.textContent = 'Mengirim…';
     });
@@ -52,23 +69,16 @@ import messages from '../data/kenangan.json';
     });
 
     // Simpan draf di perangkat supaya pesan panjang tidak hilang bila koneksi putus atau tab tertutup.
-    // Dihapus di halaman terima kasih.
+    // Kedaluwarsa setelah 3 hari (HP bisa dipakai bersama); dihapus di halaman terima kasih.
     const KEY = 'kenangan-draf';
-    const fields = ['nama', 'hubungan', 'pesan'].map((n) => form.elements.namedItem(n) as HTMLInputElement);
+    const MAX_AGE = 3 * 24 * 60 * 60 * 1000;
     try {
       const draft = JSON.parse(localStorage.getItem(KEY) ?? '{}');
-      for (const f of fields) if (!f.value && draft[f.name]) f.value = draft[f.name];
+      if (Date.now() - (draft.t ?? 0) > MAX_AGE) localStorage.removeItem(KEY);
+      else for (const f of fields) if (!f.value && draft[f.name]) f.value = draft[f.name];
     } catch {}
     form.addEventListener('input', () => {
-      localStorage.setItem(KEY, JSON.stringify(Object.fromEntries(fields.map((f) => [f.name, f.value]))));
+      localStorage.setItem(KEY, JSON.stringify({ t: Date.now(), ...Object.fromEntries(fields.map((f) => [f.name, f.value])) }));
     });
-
-    // Pesan validasi berbahasa Indonesia, bukan bawaan browser.
-    const required: Record<string, string> = { nama: 'Mohon isi nama Anda.', pesan: 'Mohon tulis pesan Anda.' };
-    for (const f of fields) {
-      if (!required[f.name]) continue;
-      f.addEventListener('invalid', () => f.setCustomValidity(f.value.trim() ? '' : required[f.name]));
-      f.addEventListener('input', () => f.setCustomValidity(''));
-    }
   </script>
 </Base>

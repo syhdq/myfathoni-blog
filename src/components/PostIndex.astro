@@ -28,6 +28,7 @@ const tabs = [
     <a href={`${href}#tulisan`} aria-current={label === active ? 'page' : undefined}>{label} <span class="count">{n}<span class="visually-hidden"> tulisan</span></span></a>
   ))}
 </nav>
+{active !== 'Semua' && <h2 class="visually-hidden">Kategori {active}</h2>}
 {featured.length > 0 && (
   <>
     <h2 class="label">Pilihan keluarga</h2>

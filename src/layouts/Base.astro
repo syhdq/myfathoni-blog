@@ -63,8 +63,11 @@ const nav = [
     <main class="wrap" id="isi">
       <slot />
     </main>
-    <footer class="site-footer wrap meta">
-      <p>Tulisan aslinya terbit di <a href="https://myfathony.wordpress.com">myfathony.wordpress.com</a>, 2017–2022.</p>
-    </footer>
+    {/* Halaman tulisan sudah menautkan aslinya di WordPress. */}
+    {!path.startsWith('/tulisan/') && (
+      <footer class="site-footer wrap meta">
+        <p>Tulisan aslinya terbit di <a href="https://myfathony.wordpress.com">myfathony.wordpress.com</a>, 2017–2022.</p>
+      </footer>
+    )}
   </body>
 </html>

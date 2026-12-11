@@ -64,9 +64,10 @@ h1, h2, h3 { font-weight: 400; line-height: 1.1; letter-spacing: -0.025em; text-
   font-weight: 400;
 }
 .meta, .label { color: var(--muted); }
-.br::before { content: '[\00a0' / ''; }
-.br::after { content: '\00a0]' / ''; }
-.meta a { display: inline-block; padding-block: 0.875rem; margin-block: -0.875rem; text-decoration: none; } /* area ketuk 44px */
+.br::before { content: '[\00a0'; content: '[\00a0' / ''; } /* baris pertama: cadangan untuk Safari lama */
+.br::after { content: '\00a0]'; content: '\00a0]' / ''; }
+a.br, .meta a { text-decoration: none; }
+.mono a, .meta a, button.mono { font-weight: 500; } /* label yang bisa diketuk sedikit lebih tegas */
 
 /* Header */
 .site-header {
@@ -77,7 +78,7 @@ h1, h2, h3 { font-weight: 400; line-height: 1.1; letter-spacing: -0.025em; text-
   gap: 0 1.5rem;
   padding-block: 0.75rem;
 }
-.site-name { font-size: 1.15rem; text-decoration: none; letter-spacing: -0.01em; padding-block: 0.6rem; }
+.site-name { font-size: 1.15rem; text-decoration: none; letter-spacing: -0.01em; padding: 0.6rem 0.5rem; margin-inline: -0.5rem; } /* area ketuk >= 44px */
 .site-header nav { display: flex; gap: 0.25rem 1rem; flex-wrap: wrap; }
 .site-header nav a { padding-block: 0.9rem; text-decoration: none; color: var(--muted); }
 .site-header nav a:hover { color: var(--fg); }
@@ -85,7 +86,7 @@ h1, h2, h3 { font-weight: 400; line-height: 1.1; letter-spacing: -0.025em; text-
 
 .skip-link {
   position: absolute; left: 1rem; top: -4rem; z-index: 1;
-  padding: 0.6rem 1rem; background: var(--fg); color: var(--bg);
+  padding: 0.8rem 1rem; background: var(--fg); color: var(--bg);
 }
 .skip-link:focus { top: 1rem; }
 
@@ -95,20 +96,20 @@ h1, h2, h3 { font-weight: 400; line-height: 1.1; letter-spacing: -0.025em; text-
 .site-footer a { display: inline-block; padding-block: 0.85rem; margin-block: -0.85rem; }
 
 /* Beranda */
-.intro { display: grid; gap: 2rem; padding-block: 3rem 3.5rem; }
+.intro { display: grid; gap: 1.5rem; padding-block: 2rem 2.5rem; }
 .intro h1 { font-size: clamp(2.6rem, 1.8rem + 3.6vw, 4rem); margin: 0 0 1.25rem; }
 .intro p { margin: 0; max-width: 34rem; color: var(--muted); text-wrap: pretty; }
-.intro-photo { display: block; width: 9rem; height: auto; }
+.intro-photo { display: block; width: 5.5rem; height: auto; order: -1; } /* HP: kecil, di atas nama, supaya daftar cepat terlihat */
 @media (min-width: 44rem) {
   .intro { grid-template-columns: 1fr auto; align-items: end; gap: 3rem; padding-top: 5rem; }
-  .intro-photo { width: 12rem; }
+  .intro-photo { width: 12rem; order: 0; }
 }
 
 .tabs { display: flex; flex-wrap: wrap; gap: 0 clamp(0.6rem, 2.6vw, 1.25rem); /* 4 tab muat satu baris di HP 360px */ border-bottom: 1px solid var(--rule); scroll-margin-top: 1rem; }
-.tabs a { padding-block: 0.9rem; text-decoration: none; color: var(--muted); white-space: nowrap; }
-.tabs a:hover { color: var(--fg); }
+.tabs a { padding-block: 0.9rem; text-decoration: none; color: var(--fg); white-space: nowrap; }
+.tabs a:hover { color: var(--accent); }
 .tabs a[aria-current] { color: var(--accent); box-shadow: inset 0 -1px 0 var(--accent); }
-.tabs .count { font-variant-numeric: tabular-nums; }
+.tabs .count { font-variant-numeric: tabular-nums; font-weight: 400; color: var(--muted); margin-left: 0.2em; }
 
 .label { margin: 2.75rem 0 0.25rem; }
 .tabs + .label { margin-top: 1.75rem; }
@@ -129,10 +130,11 @@ h1, h2, h3 { font-weight: 400; line-height: 1.1; letter-spacing: -0.025em; text-
 .row > a:hover { color: inherit; }
 .row > a:hover .row-title { color: var(--fg); transform: translateX(2px); }
 .row-title { display: block; transition: color 150ms; }
-.row-head .row-title { color: var(--fg); }
+.row-head .row-title { color: var(--fg); font-style: italic; } /* kepala kelompok, bukan tautan */
+.row-head .mono { font-style: normal; color: var(--muted); }
 .series-rows { list-style: none; margin: -0.25rem 0 0.5rem; padding: 0 0 0 9.5rem; }
 .series-rows .row { border: 0; }
-.series-rows .row > a { grid-template-columns: 2.25rem 1fr; padding-block: 0.65rem; }
+.series-rows .row > a { grid-template-columns: 3.5rem 1fr; }
 .series-rows .row-title { font-size: 1.1rem; }
 @media (max-width: 34rem) {
   .row > a, .row-head { grid-template-columns: 1fr; }
@@ -141,12 +143,13 @@ h1, h2, h3 { font-weight: 400; line-height: 1.1; letter-spacing: -0.025em; text-
 
 /* Halaman baca */
 .article-header { padding-block: 3rem 2rem; margin-bottom: 2.5rem; border-bottom: 1px solid var(--rule); }
-.article-header .meta { margin: 0 0 1.25rem; }
+.article-header .meta { margin: 0 0 1.25rem; line-height: 2.75rem; } /* tiap baris 44px: tautan tidak bertumpuk saat terlipat */
+.article-header .meta > * { display: inline-block; margin-right: 0.6em; } /* kurung siku sudah jadi pemisah */
 .article-header h1 { font-size: clamp(2rem, 1.3rem + 2.6vw, 3.25rem); margin: 0; }
 
 .cover { display: block; width: 100%; height: auto; max-height: 28rem; object-fit: cover; margin-bottom: 2.5rem; }
 
-.prose { max-width: 66ch; overflow-wrap: break-word; hyphens: auto; }
+.prose { max-width: 31em; /* ~65-75 huruf per baris */ overflow-wrap: break-word; hyphens: auto; }
 .prose p { margin: 0 0 1.5em; text-wrap: pretty; }
 .prose h2, .prose h3 { font-size: 1.45em; margin: 2em 0 0.7em; }
 .prose h3 strong { font-weight: inherit; }
@@ -155,6 +158,7 @@ h1, h2, h3 { font-weight: 400; line-height: 1.1; letter-spacing: -0.025em; text-
 .prose figure img { margin: 0 auto; }
 .prose figcaption { font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.04em; color: var(--muted); text-align: center; margin-top: 0.75rem; }
 .prose blockquote { margin: 1.75em 0; padding-left: 1.25em; border-left: 2px solid var(--accent); font-style: italic; }
+.prose blockquote p:last-child { margin-bottom: 0; }
 .prose ul, .prose ol { padding-left: 1.4em; }
 .prose [lang='ar'] { font-family: var(--arabic); font-size: 1.3em; line-height: 2.1; text-align: right; }
 .prose [lang='ar'] em, .prose [lang='ar'] i { font-style: normal; } /* huruf Al-Qur'an tegak */
@@ -166,7 +170,7 @@ h1, h2, h3 { font-weight: 400; line-height: 1.1; letter-spacing: -0.025em; text-
 .author img { flex: none; width: 4rem; height: 4rem; border-radius: 50%; object-fit: cover; }
 .author p { margin: 0; }
 .author-name { line-height: 1.3; }
-.author-name a { display: inline-block; padding-block: 0.6rem; margin-block: -0.6rem; text-decoration: none; }
+.author-name a { display: inline-block; padding-block: 0.7rem; margin-block: -0.7rem; text-decoration: none; }
 .author-note { color: var(--muted); font-size: 0.95em; line-height: 1.55; margin-top: 0.35rem !important; }
 .author-link { margin-top: 0.5rem !important; }
 .author-link a { display: inline-block; padding-block: 0.85rem; margin-block: -0.45rem; text-decoration: none; color: var(--accent); }
@@ -180,8 +184,8 @@ h1, h2, h3 { font-weight: 400; line-height: 1.1; letter-spacing: -0.025em; text-
   .post-nav .next { grid-column: 2; text-align: right; }
 }
 
-.article-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; margin-top: 2.5rem; }
-.article-footer a { padding-block: 0.9rem; }
+.article-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; margin-block: 2.5rem 4rem; }
+.article-footer a { display: inline-block; padding-block: 0.9rem; }
 
 /* Tentang */
 .portrait { margin: 0 0 2.5rem; }
@@ -213,11 +217,14 @@ form textarea { line-height: 1.6; resize: vertical; }
 form input:focus, form textarea:focus { border-color: var(--accent); }
 /* Tombol: teks dalam kurung siku, bukan kotak berwarna */
 form button {
-  justify-self: start;
-  margin-top: 1.25rem;
-  padding: 0.9rem 0;
+  justify-self: stretch; /* satu baris selebar formulir: mudah diketuk */
+  text-align: left;
+  margin-top: 1.5rem;
+  padding: 1rem 0;
   background: none;
   border: 0;
+  border-block: 1px solid var(--rule);
+  font-size: 0.8125rem;
   color: var(--fg);
   cursor: pointer;
   transition: color 150ms;

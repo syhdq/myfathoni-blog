@@ -6,16 +6,23 @@ import { getPosts, dotDate, isoDate, categoryUrl, SERIES } from '../../lib/posts
 
 export async function getStaticPaths() {
   const posts = await getPosts(); // terbaru dulu
-  return posts.map((post, i) => ({
-    params: { slug: post.id },
-    props: { post, older: posts[i + 1], newer: posts[i - 1] },
-  }));
+  const byId = new Map(posts.map((p) => [p.id, p]));
+  return posts.map((post, i) => {
+    // Di dalam seri, sebelumnya/berikutnya mengikuti urutan bagian; di ujung seri kembali ke urutan tanggal.
+    const s = SERIES.ids.indexOf(post.id);
+    const prevPart = s > 0 ? byId.get(SERIES.ids[s - 1]) : undefined;
+    const nextPart = s >= 0 ? byId.get(SERIES.ids[s + 1]) : undefined;
+    return { params: { slug: post.id }, props: { post, older: prevPart ?? posts[i + 1], newer: nextPart ?? posts[i - 1] } };
+  });
 }
 
 const { post, older, newer } = Astro.props;
 const { title, date, category, excerpt, cover, original_url } = post.data;
 const { Content } = await render(post);
-const part = SERIES.ids.indexOf(post.id) + 1;
+const partOf = (id: string) => SERIES.ids.indexOf(id) + 1;
+const part = partOf(post.id);
+const total = SERIES.ids.length;
+const navLabel = (p: typeof post, fallback: string) => (part && partOf(p.id) ? `Bagian ${partOf(p.id)}/${total}` : fallback);
 // Ukuran sampul dibaca saat build supaya halaman tidak bergeser ketika gambar dimuat.
 const coverSize = cover ? await sharp(`public${cover}`).metadata() : undefined;
 ---
@@ -23,7 +30,7 @@ const coverSize = cover ? await sharp(`public${cover}`).metadata() : undefined;
   <article>
     <header class="article-header">
       <p class="meta">
-        <a class="br" href={categoryUrl(category)}>{category}</a> · <time class="br" datetime={isoDate(date)}>{dotDate(date)}</time>{part > 0 && <> · <a class="br" href={`/#${SERIES.anchor}`}>{SERIES.name} {part}/{SERIES.ids.length}</a></>}
+        <a class="br" href={`${categoryUrl(category)}#tulisan`}>{category}</a> <time class="br" datetime={isoDate(date)}>{dotDate(date)}</time>{part > 0 && <> <a class="br" href={`/#${SERIES.anchor}`}>{SERIES.name} {part}/{total}</a></>}
       </p>
       <h1>{title}</h1>
     </header>
@@ -44,20 +51,20 @@ const coverSize = cover ? await sharp(`public${cover}`).metadata() : undefined;
       <nav class="post-nav" aria-label="Tulisan lain">
         {older && (
           <a href={`/tulisan/${older.id}/`} rel="prev">
-            <span class="meta">← Tulisan sebelumnya</span>
+            <span class="meta">← {navLabel(older, 'Tulisan sebelumnya')}</span>
             <span class="post-nav-title">{older.data.title}</span>
           </a>
         )}
         {newer && (
           <a href={`/tulisan/${newer.id}/`} rel="next" class="next">
-            <span class="meta">Tulisan berikutnya →</span>
+            <span class="meta">{navLabel(newer, 'Tulisan berikutnya')} →</span>
             <span class="post-nav-title">{newer.data.title}</span>
           </a>
         )}
       </nav>
     )}
     <footer class="article-footer meta">
-      <a class="br" href="/">Semua tulisan</a>
+      <a class="br" href="/#tulisan">Semua tulisan</a>
       <a class="br" href={original_url}>Tulisan asli di WordPress</a>
     </footer>
   </article>
