@@ -39,6 +39,9 @@ const nav = [
     {noindex && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={new URL(path, Astro.site)} />
     <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta property="og:type" content={title ? 'article' : 'website'} />
     <meta property="og:site_name" content={SITE} />
     <meta property="og:title" content={title ?? homeTitle} />
